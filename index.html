@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郁珊珊 · 内容运营作品集</title>
+<style>
+/* ============================================================
+   作品集网站 · 雏形
+   整体风格：简洁大方 · 莫兰迪色系
+   使用说明：
+   - 占位图都是 CSS 渐变。接真实素材时：
+     · 视频：在卡片 data-src 填视频地址（自动播放）；封面换 data-bg 或 <img>
+     · 海报：在卡片 data-src 填图片地址（点开大图）；卡片缩略换 data-bg 或 <img>
+   - 颜色集中在 :root，改一处全站生效。
+   ============================================================ */
+
+:root{
+  --bg:        #F6F2EC;
+  --bg-soft:   #EFE9E1;
+  --card:      #FCFAF6;
+  --line:      #E7DFD4;
+  --text:      #453F39;
+  --text-soft: #8D857A;
+
+  --rose:       #C2A49D;
+  --sage:       #A9B7A5;
+  --blue:       #A5B4BE;
+  --mauve:      #B8AAB9;
+  --terracotta: #CD9F88;
+  --sand:       #CDB896;
+
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(120,110,95,.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+.container{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+/* ---------------- 导航 ---------------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,242,236,.86);
+  backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{font-size:18px;font-weight:700;letter-spacing:1px;}
+.logo span{color:var(--rose);}
+.nav-links{display:flex;gap:30px;align-items:center;}
+.nav-links a{font-size:14px;color:var(--text-soft);transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{padding:8px 18px;border-radius:999px;background:var(--rose);color:#fff;font-size:14px;}
+.nav-cta:hover{background:var(--terracotta);}
+.menu-btn{display:none;background:none;border:none;font-size:22px;color:var(--text);cursor:pointer;}
+
+/* ---------------- Hero ---------------- */
+.hero{position:relative;overflow:hidden;padding:110px 0 120px;text-align:center;}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;}
+.blob-1{width:420px;height:420px;background:var(--rose);top:-120px;left:-80px;}
+.blob-2{width:360px;height:360px;background:var(--sage);bottom:-140px;right:-60px;}
+.blob-3{width:260px;height:260px;background:var(--blue);top:40px;right:18%;opacity:.35;}
+.hero-inner{position:relative;z-index:1;}
+.hero-kicker{display:inline-block;font-size:12px;letter-spacing:3px;color:var(--text-soft);text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-size:clamp(44px,8vw,80px);font-weight:700;letter-spacing:6px;}
+.hero .role{font-size:clamp(18px,3vw,24px);color:var(--terracotta);letter-spacing:12px;margin-top:6px;font-weight:500;}
+.hero .tagline{max-width:560px;margin:28px auto 0;font-size:16px;color:var(--text-soft);}
+.hero-actions{margin-top:36px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn{display:inline-block;padding:12px 30px;border-radius:999px;font-size:15px;transition:all .25s;cursor:pointer;border:1px solid transparent;}
+.btn-primary{background:var(--rose);color:#fff;}
+.btn-primary:hover{background:var(--terracotta);transform:translateY(-2px);}
+.btn-ghost{border-color:var(--line);color:var(--text);}
+.btn-ghost:hover{border-color:var(--rose);color:var(--rose);}
+
+/* ---------------- 通用板块 ---------------- */
+.section{padding:80px 0;}
+.section-alt{background:var(--bg-soft);}
+.sec-head{text-align:center;margin-bottom:52px;}
+.sec-head .en{font-size:12px;letter-spacing:4px;color:var(--text-soft);text-transform:uppercase;}
+.sec-head h2{font-size:30px;letter-spacing:4px;margin-top:8px;font-weight:700;}
+.sec-head .line{width:40px;height:3px;background:var(--rose);border-radius:2px;margin:14px auto 0;}
+
+/* ---------------- 关于我 ---------------- */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;}
+.about-text p{color:var(--text);font-size:15.5px;margin-bottom:16px;}
+.about-text .muted{color:var(--text-soft);}
+.about-side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;}
+.about-side h3{font-size:14px;letter-spacing:2px;color:var(--text-soft);margin-bottom:18px;font-weight:600;}
+.tags{display:flex;flex-wrap:wrap;gap:10px;}
+.tag{padding:7px 15px;border-radius:999px;font-size:13px;background:var(--bg-soft);color:var(--text);}
+.tag:nth-child(3n+1){background:var(--rose);color:#fff;}
+.tag:nth-child(3n+2){background:var(--sage);color:#fff;}
+.tag:nth-child(3n+3){background:var(--blue);color:#fff;}
+.info-list{list-style:none;margin-top:22px;}
+.info-list li{font-size:14px;color:var(--text-soft);padding:6px 0;border-bottom:1px dashed var(--line);}
+.info-list li:last-child{border-bottom:none;}
+.info-list b{color:var(--text);font-weight:600;display:inline-block;width:66px;}
+
+/* ---------------- 作品筛选 ---------------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px;}
+.filter-btn{padding:7px 18px;border-radius:999px;font-size:13px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text-soft);transition:all .2s;}
+.filter-btn:hover{border-color:var(--rose);color:var(--rose);}
+.filter-btn.active{background:var(--rose);border-color:var(--rose);color:#fff;}
+.card.hidden,.poster.hidden{display:none;}
+.card.fade,.poster.fade{animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* ---------------- 作品卡片 ---------------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:pointer;}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.video .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;}
+.thumb{background:linear-gradient(135deg,var(--rose),var(--blue));}
+.video:nth-child(2) .thumb{background:linear-gradient(135deg,var(--sage),var(--sand));}
+.video:nth-child(3) .thumb{background:linear-gradient(135deg,var(--blue),var(--mauve));}
+.video:nth-child(4) .thumb{background:linear-gradient(135deg,var(--mauve),var(--rose));}
+.video:nth-child(5) .thumb{background:linear-gradient(135deg,var(--sand),var(--terracotta));}
+.video:nth-child(6) .thumb{background:linear-gradient(135deg,var(--terracotta),var(--sage));}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.play i{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--text);font-size:18px;transition:transform .3s;}
+.card:hover .play i{transform:scale(1.1);}
+.duration{position:absolute;right:10px;bottom:10px;padding:2px 8px;font-size:12px;background:rgba(0,0,0,.45);color:#fff;border-radius:5px;}
+.card-body{padding:18px 20px 20px;}
+.card-body h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--bg-soft);color:var(--text-soft);}
+
+/* 海报卡片 */
+.poster{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);cursor:pointer;}
+.poster .bg{position:absolute;inset:0;transition:transform .5s;background-size:cover;background-position:center;}
+.poster:hover .bg{transform:scale(1.05);}
+.poster .overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(to top,rgba(60,52,45,.55),transparent 60%);opacity:0;transition:opacity .3s;color:#fff;}
+.poster:hover .overlay{opacity:1;}
+.poster .overlay h3{font-size:16px;font-weight:600;}
+.poster .overlay p{font-size:13px;opacity:.9;margin-top:4px;}
+
+/* ---------------- 自媒体 ---------------- */
+.account-grid{display:grid;grid-template-columns:minmax(300px,400px);justify-content:center;gap:26px;}
+.account-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;text-align:center;}
+.avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--terracotta));display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:700;margin:0 auto 16px;}
+.account-card h3{font-size:17px;font-weight:600;margin-bottom:6px;}
+.badge{font-size:12px;font-weight:600;color:#fff;padding:3px 9px;border-radius:5px;margin-left:6px;vertical-align:1px;}
+.badge-xhs{background:var(--rose);}
+.badge-dy{background:var(--blue);}
+.badge-wx{background:var(--sage);}
+.account-card p{font-size:13.5px;color:var(--text-soft);min-height:44px;}
+.stats{display:flex;gap:28px;justify-content:center;margin-top:16px;}
+.stat{text-align:center;}
+.stat .num{font-size:22px;font-weight:700;color:var(--terracotta);}
+.stat .label{font-size:13px;color:var(--text-soft);margin-top:2px;}
+
+/* ---------------- 弹窗 ---------------- */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;}
+.modal.open{display:flex;}
+.modal-backdrop{position:absolute;inset:0;background:rgba(45,40,34,.72);backdrop-filter:blur(4px);}
+.modal-content{position:relative;z-index:1;max-width:900px;width:100%;display:flex;flex-direction:column;align-items:center;}
+.modal-media{width:100%;max-height:76vh;border-radius:var(--radius);overflow:hidden;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;}
+.modal-media img,.modal-media video{max-width:100%;max-height:76vh;object-fit:contain;}
+.modal-media .placeholder{width:100%;height:56vh;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-direction:column;gap:12px;text-align:center;}
+.modal-caption{margin-top:16px;color:#fff;text-align:center;}
+.modal-caption h3{font-size:18px;font-weight:600;}
+.modal-caption p{font-size:14px;opacity:.85;margin-top:4px;}
+.modal-close,.modal-prev,.modal-next{position:absolute;background:rgba(255,255,255,.12);border:none;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.modal-close{top:-54px;right:0;}
+.modal-prev{left:-60px;top:50%;transform:translateY(-50%);}
+.modal-next{right:-60px;top:50%;transform:translateY(-50%);}
+.modal-close:hover,.modal-prev:hover,.modal-next:hover{background:rgba(255,255,255,.24);}
+
+/* ---------------- 联系 ---------------- */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.contact-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;text-align:center;}
+.contact-item .icon{width:46px;height:46px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.contact-item:nth-child(1) .icon{background:var(--rose);}
+.contact-item:nth-child(2) .icon{background:var(--sage);}
+.contact-item:nth-child(3) .icon{background:var(--blue);}
+.contact-item .label{font-size:13px;color:var(--text-soft);}
+.contact-item .value{font-size:16px;font-weight:600;margin-top:6px;}
+
+/* ---------------- Footer ---------------- */
+.footer{background:var(--bg-soft);border-top:1px solid var(--line);padding:34px 0;text-align:center;}
+.footer p{font-size:13px;color:var(--text-soft);}
+.footer .dots{color:var(--rose);letter-spacing:4px;margin-top:8px;}
+
+/* ---------------- 滚动显现动画 ---------------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.show{opacity:1;transform:none;}
+
+/* ---------------- 响应式 ---------------- */
+@media(max-width:820px){
+  .nav-links{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:18px 28px;gap:16px;display:none;}
+  .nav-links.open{display:flex;}
+  .menu-btn{display:block;}
+  .about-grid{grid-template-columns:1fr;gap:30px;}
+  .account-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .modal-prev{left:8px;}
+  .modal-next{right:8px;}
+  .modal-close{top:-48px;}
+}
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo">郁珊珊<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">关于我</a>
+      <a href="#video">剪辑作品</a>
+      <a href="#poster">海报设计</a>
+      <a href="#ai-ad">AI创意广告</a>
+      <a href="#media">自媒体</a>
+      <a href="#contact" class="nav-cta">联系我</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="top">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="container hero-inner">
+    <div class="hero-kicker">Portfolio · 内容运营</div>
+    <h1>郁珊珊</h1>
+    <div class="role">内容运营</div>
+    <p class="tagline">写得了文案，剪得了视频，画得了海报，也看得懂数据。运营个人小红书账号两年，从选题到发布一个人搞定。</p>
+    <div class="hero-actions">
+      <a href="#video" class="btn btn-primary">看看作品</a>
+      <a href="#contact" class="btn btn-ghost">联系我</a>
+    </div>
+  </div>
+</header>
+
+<!-- 关于我 -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="sec-head">
+      <div class="en">About</div>
+      <h2>关于我</h2>
+      <div class="line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>你好，我是郁珊珊，黑龙江大学金融学在读，求职方向是内容运营。</p>
+        <p>我运营个人小红书账号两年，熟悉从选题、文案到排版、封面、剪辑的完整内容生产流程；也有一段海报设计实习，能独立产出图文和视觉物料。</p>
+        <p class="muted">喜欢把事情做到位：既在意内容好不好看，也在意数据有没有起色。</p>
+      </div>
+      <div class="about-side">
+        <h3>技能栈</h3>
+        <div class="tags">
+          <span class="tag">小红书运营</span>
+          <span class="tag">视频剪辑</span>
+          <span class="tag">海报设计</span>
+          <span class="tag">文案撰写</span>
+          <span class="tag">数据复盘</span>
+          <span class="tag">Photoshop</span>
+          <span class="tag">剪映</span>
+          <span class="tag">Canva</span>
+          <span class="tag">WPS</span>
+        </div>
+        <ul class="info-list">
+          <li><b>院校</b>黑龙江大学</li>
+          <li><b>专业</b>金融学</li>
+          <li><b>城市</b>安徽 · 滁州</li>
+          <li><b>邮箱</b>1610695419@qq.com</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 剪辑作品 -->
+<section class="section section-alt" id="video">
+  <div class="container">
+    <div class="sec-head">
+      <div class="en">Video</div>
+      <h2>剪辑作品</h2>
+      <div class="line"></div>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">全部</button>
+      <button class="filter-btn" data-filter="二创">二创</button>
+      <button class="filter-btn" data-filter="卡点混剪">卡点混剪</button>
+      <button class="filter-btn" data-filter="信息流">信息流</button>
+    </div>
+    <div class="grid">
+      <!-- 接真实视频：data-src 填视频地址，点开自动播放 -->
+      <div class="card video reveal" data-category="二创" data-title="游戏二创剪辑 1" data-desc="游戏 · 二创" data-src="videos/game-remix-1.mp4">
+        <div class="thumb"><div class="play"><i>▶</i></div></div>
+        <div class="card-body"><h3>游戏二创剪辑 1</h3><div class="card-meta"><span class="chip">游戏</span><span class="chip">二创</span></div></div>
+      </div>
+      <div class="card video reveal" data-category="二创" data-title="游戏二创剪辑 2" data-desc="游戏 · 二创" data-src="videos/game-remix-2.mp4">
+        <div class="thumb"><div class="play"><i>▶</i></div></div>
+        <div class="card-body"><h3>游戏二创剪辑 2</h3><div class="card-meta"><span class="chip">游戏</span><span class="chip">二创</span></div></div>
+      </div>
+      <div class="card video reveal" data-category="二创" data-title="游戏内容二创" data-desc="游戏 · 二创" data-src="videos/game-remix-3.mp4">
+        <div class="thumb"><div class="play"><i>▶</i></div></div>
+        <div class="card-body"><h3>游戏内容二创</h3><div class="card-meta"><span class="chip">游戏</span><span class="chip">二创</span></div></div>
+      </div>
+      <div class="card video reveal" data-category="卡点混剪" data-title="卡点混剪" data-desc="节奏 · 卡点" data-src="videos/beat-sync.mp4">
+        <div class="thumb"><div class="play"><i>▶</i></div></div>
+        <div class="card-body"><h3>卡点混剪</h3><div class="card-meta"><span class="chip">节奏</span><span class="chip">卡点</span></div></div>
+      </div>
+      <div class="card video reveal" data-category="信息流" data-title="信息流 · 抽纸" data-desc="信息流广告" data-src="videos/info-ad-tissue.mp4">
+        <div class="thumb"><div class="play"><i>▶</i></div></div>
+        <div class="card-body"><h3>信息流 · 抽纸</h3><div class="card-meta"><span class="chip">信息流</span><span class="chip">广告</span></div></div>
+      </div>
+      <div class="card video reveal" data-category="信息流" data-title="信息流 · 洗衣液" data-desc="信息流广告" data-src="videos/info-ad-detergent.mp4">
+        <div class="thumb"><div class="play"><i>▶</i></div></div>
+        <div class="card-body"><h3>信息流 · 洗衣液</h3><div class="card-meta"><span class="chip">信息流</span><span class="chip">广告</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 海报设计 -->
+<section class="section" id="poster">
+  <div class="container">
+    <div class="sec-head">
+      <div class="en">Poster</div>
+      <h2>海报设计</h2>
+      <div class="line"></div>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">全部</button>
+      <button class="filter-btn" data-filter="商业">商业</button>
+    </div>
+    <div class="grid">
+      <!-- 商业海报 · 真实素材：点开可看大图；.bg 内联背景做缩略图 -->
+      <div class="poster reveal" data-category="商业" data-title="企业易拉宝" data-sub="商业物料" data-src="images/banner-rollup.jpg">
+        <div class="bg" style="background-image:url('images/banner-rollup.jpg');"></div><div class="overlay"><h3>企业易拉宝</h3><p>商业物料</p></div>
+      </div>
+      <div class="poster reveal" data-category="商业" data-title="微信公众号贴图" data-sub="新媒体运营" data-src="images/wechat-graphic.jpg">
+        <div class="bg" style="background-image:url('images/wechat-graphic.jpg');"></div><div class="overlay"><h3>微信公众号贴图</h3><p>新媒体运营</p></div>
+      </div>
+      <div class="poster reveal" data-category="商业" data-title="托管班海报" data-sub="教育培训" data-src="images/daycare-poster.jpg">
+        <div class="bg" style="background-image:url('images/daycare-poster.jpg');"></div><div class="overlay"><h3>托管班海报</h3><p>教育培训</p></div>
+      </div>
+      <div class="poster reveal" data-category="商业" data-title="新鲜牛奶配送海报" data-sub="生鲜配送" data-src="images/milk-delivery-1.jpg">
+        <div class="bg" style="background-image:url('images/milk-delivery-1.jpg');"></div><div class="overlay"><h3>新鲜牛奶配送海报</h3><p>生鲜配送</p></div>
+      </div>
+      <div class="poster reveal" data-category="商业" data-title="新鲜牛奶配送海报" data-sub="生鲜配送" data-src="images/milk-delivery-2.jpg">
+        <div class="bg" style="background-image:url('images/milk-delivery-2.jpg');"></div><div class="overlay"><h3>新鲜牛奶配送海报</h3><p>生鲜配送</p></div>
+      </div>
+      <div class="poster reveal" data-category="商业" data-title="驾校招生海报" data-sub="招生宣传" data-src="images/driving-school.jpg">
+        <div class="bg" style="background-image:url('images/driving-school.jpg');"></div><div class="overlay"><h3>驾校招生海报</h3><p>招生宣传</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI创意广告 -->
+<section class="section section-alt" id="ai-ad">
+  <div class="container">
+    <div class="sec-head">
+      <div class="en">AI Creative Ads</div>
+      <h2>AI创意广告</h2>
+      <div class="line"></div>
+    </div>
+    <div class="grid">
+      <!-- 接真实视频：data-src 填视频地址，点开自动播放 -->
+      <div class="card video reveal" data-title="巴尔曼香水 AI广告" data-desc="AI创意广告" data-src="videos/balmain-ai-ad.mp4">
+        <div class="thumb"><div class="play"><i>▶</i></div></div>
+        <div class="card-body"><h3>巴尔曼香水 AI广告</h3><div class="card-meta"><span class="chip">AI</span><span class="chip">香水</span></div></div>
+      </div>
+      <div class="card video reveal" data-title="芬达 AI广告创意" data-desc="AI创意广告" data-src="videos/fanta-ai-ad.mp4">
+        <div class="thumb"><div class="play"><i>▶</i></div></div>
+        <div class="card-body"><h3>芬达 AI广告创意</h3><div class="card-meta"><span class="chip">AI</span><span class="chip">创意</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 自媒体 -->
+<section class="section section-alt" id="media">
+  <div class="container">
+    <div class="sec-head">
+      <div class="en">Self-media</div>
+      <h2>自媒体账号</h2>
+      <div class="line"></div>
+    </div>
+    <div class="account-grid">
+      <div class="account-card reveal">
+        <div class="avatar" style="background:linear-gradient(135deg,var(--rose),var(--terracotta));">珊</div>
+        <h3>小红书<span class="badge badge-xhs">运营中</span></h3>
+        <p>图文 + 短视频，覆盖选题、文案、封面与剪辑全流程。</p>
+        <div class="stats">
+          <div class="stat"><div class="num">24</div><div class="label">篇笔记</div></div>
+          <div class="stat"><div class="num">5000+</div><div class="label">单篇浏览</div></div>
+          <div class="stat"><div class="num">6000+</div><div class="label">赞藏</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 联系我 -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <div class="en">Contact</div>
+      <h2>联系我</h2>
+      <div class="line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item reveal">
+        <div class="icon">✉</div>
+        <div class="label">邮箱</div>
+        <div class="value">1610695419@qq.com</div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="icon">☎</div>
+        <div class="label">电话</div>
+        <div class="value">182 0550 5569</div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="icon">◉</div>
+        <div class="label">小红书</div>
+        <div class="value">小红书号：666927110</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 郁珊珊 · 内容运营作品集</p>
+    <p class="dots">· · ·</p>
+  </div>
+</footer>
+
+<!-- 弹窗 -->
+<div class="modal" id="modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content">
+    <button class="modal-close" aria-label="关闭">×</button>
+    <button class="modal-prev" aria-label="上一个">‹</button>
+    <button class="modal-next" aria-label="下一个">›</button>
+    <div class="modal-media"></div>
+    <div class="modal-caption"></div>
+  </div>
+</div>
+
+<script>
+// 移动端菜单
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// 滚动显现动画
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ---------------- 作品筛选 ----------------
+document.querySelectorAll('.filter-bar').forEach(bar => {
+  const btns = bar.querySelectorAll('.filter-btn');
+  const grid = bar.closest('.container').querySelector('.grid');
+  const cards = grid.querySelectorAll('[data-category]');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        const match = (f === 'all' || card.dataset.category === f);
+        card.classList.toggle('hidden', !match);
+        if (match) { card.classList.remove('fade'); void card.offsetWidth; card.classList.add('fade'); }
+      });
+    });
+  });
+});
+
+// ---------------- 弹窗（大图 / 视频播放） ----------------
+const modal = document.getElementById('modal');
+const modalMedia = modal.querySelector('.modal-media');
+const modalCaption = modal.querySelector('.modal-caption');
+let gallery = [];
+let current = 0;
+
+function renderModal() {
+  const item = gallery[current];
+  const isVideo = item.type === 'video';
+  let html;
+  if (item.src) {
+    html = isVideo ? `<video src="${item.src}" controls autoplay></video>` : `<img src="${item.src}" alt="${item.title}">`;
+  } else {
+    const bg = item.bg || 'linear-gradient(135deg,var(--rose),var(--blue))';
+    html = `<div class="placeholder" style="background:${bg};">
+      <div style="font-size:42px;">${isVideo ? '▶' : '🖼'}</div>
+      <div>${isVideo ? '视频源待接入：在卡片 data-src 填地址后自动播放' : '此处替换为你的作品大图'}</div>
+    </div>`;
+  }
+  modalMedia.innerHTML = html;
+  modalCaption.innerHTML = `<h3>${item.title}</h3>${item.sub ? `<p>${item.sub}</p>` : ''}`;
+}
+
+function openModal(items, index) {
+  gallery = items; current = index; renderModal();
+  modal.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  modal.classList.remove('open'); document.body.style.overflow = '';
+  const v = modalMedia.querySelector('video'); if (v) v.pause();
+}
+function step(dir) {
+  current = (current + dir + gallery.length) % gallery.length; renderModal();
+}
+
+const videoItems = [...document.querySelectorAll('.video')].map(el => ({
+  type: 'video', title: el.dataset.title, sub: el.dataset.desc || '', src: el.dataset.src || '', bg: el.dataset.bg || ''
+}));
+const posterItems = [...document.querySelectorAll('.poster')].map(el => ({
+  type: 'image', title: el.dataset.title, sub: el.dataset.sub || '', src: el.dataset.src || '', bg: el.dataset.bg || ''
+}));
+document.querySelectorAll('.video').forEach((el, i) => el.addEventListener('click', () => openModal(videoItems, i)));
+document.querySelectorAll('.poster').forEach((el, i) => el.addEventListener('click', () => openModal(posterItems, i)));
+
+modal.querySelector('.modal-close').addEventListener('click', closeModal);
+modal.querySelector('.modal-backdrop').addEventListener('click', closeModal);
+modal.querySelector('.modal-prev').addEventListener('click', () => step(-1));
+modal.querySelector('.modal-next').addEventListener('click', () => step(1));
+document.addEventListener('keydown', e => {
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+</script>
+</body>
+</html>
